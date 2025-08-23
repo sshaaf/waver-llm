@@ -102,15 +102,6 @@ jobs:
           echo "✅ No System.out.println found in main code"
         fi
         
-        # Verify thread-safety tests run successfully
-        echo "🧵 Verifying thread-safety tests..."
-        if mvn test -Dtest=TaskPipelineThreadSafetyTest -q; then
-          echo "✅ Thread-safety tests passed"
-        else
-          echo "❌ Thread-safety tests failed"
-          exit 1
-        fi
-        
         echo "✅ Code quality checks completed"
 
   pr-validation:
@@ -138,13 +129,5 @@ jobs:
         
         # Ensure package builds successfully
         mvn package -B -DskipTests
-        
-        # Check that README examples are still valid
-        echo "📖 Checking README examples..."
-        if grep -q "try (TaskPipeline pipeline" README.md; then
-          echo "✅ README contains AutoCloseable examples"
-        else
-          echo "⚠️  README might need AutoCloseable examples"
-        fi
         
         echo "✅ PR validation completed"

@@ -64,8 +64,16 @@ jobs:
       
     - name: Build artifacts for Central Portal
       run: |
+        # Debug Maven and Java versions
+        echo "=== Maven Version ==="
+        mvn --version
+        echo "=== Java Version ==="
+        java -version
+        echo "=== Active Profiles ==="
+        mvn help:active-profiles -P release
+        
         # Build and sign artifacts but don't deploy yet
-        mvn clean install -P release -B -Dgpg.skip=false
+        mvn clean install -P release -B -Dgpg.skip=false -X | tail -100
       env:
         MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
         MAVEN_PASSWORD: ${{ secrets.OSSRH_TOKEN }}

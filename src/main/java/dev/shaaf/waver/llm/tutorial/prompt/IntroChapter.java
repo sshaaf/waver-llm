@@ -13,8 +13,7 @@ public interface IntroChapter {
         - Explain the project clearly and an easy to understand tone for any reader technical and non-technical
         - Explain core concepts and add a mermaid diagram to showcase them
         - Explain the technical stack used, the programming framework and few of the important depenencies.
-        - If a database backend is used explain the model and why with a mermaid diagram as well. 
-        - Explain the value proposition of Red Hat OpenShift and why its important for such applications
+        - If a database backend is used explain the model and why with a mermaid diagram as well.
         - Where appropriate, mention other concepts from the list of all abstractions to help the reader understand the context.
     """)
     @UserMessage("""

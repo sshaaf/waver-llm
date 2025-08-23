@@ -74,6 +74,10 @@ jobs:
     - name: Upload to Central Portal
       run: |
         # Create bundle for Central Portal upload with Maven directory structure and checksums
+        echo "=== DEBUG: Files in target directory ==="
+        ls -la target/
+        echo "=== DEBUG: Looking for version files ==="
+        find target -name "*0.1.0*" -type f
         cd target
         
         # Create Maven directory structure

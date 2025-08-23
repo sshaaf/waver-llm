@@ -13,16 +13,19 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.logging.Logger;
 
 
 public class CodeCrawlerTask implements Task<String, GenerationContext> {
+
+    private static final Logger logger = Logger.getLogger(CodeCrawlerTask.class.getName());
 
     @Override
     public CompletableFuture<GenerationContext> execute(String inputString, PipelineContext context) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 InputType inputType = checkInputType(inputString);
-                System.out.println("Input type: " + inputType);
+                logger.info("Input type: " + inputType);
 
                 if(inputType == InputType.GIT_URL){
                     return new GenerationContext(FetchRepo.crawl(GitHubRepoFetcher.getAndCloneRepo(inputString)), null, null, null,null);

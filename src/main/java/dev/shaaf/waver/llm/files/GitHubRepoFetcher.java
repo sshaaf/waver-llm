@@ -32,11 +32,11 @@ public class GitHubRepoFetcher {
                 .setCloneAllBranches(false) // You can configure the clone
                 .call()) {
 
-            System.out.println("Repository cloned successfully!");
-            System.out.println("Current branch: " + git.getRepository().getBranch());
+            logger.info("Repository cloned successfully!");
+            logger.info("Current branch: " + git.getRepository().getBranch());
 
         } catch (JGitInternalException e) {
-            System.err.println("Error while cloning repository: " + e.getMessage());
+            logger.severe("Error while cloning repository: " + e.getMessage());
         } catch (GitAPIException e) {
             throw new RuntimeException(e);
         }

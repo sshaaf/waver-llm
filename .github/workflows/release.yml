@@ -73,7 +73,11 @@ jobs:
         mvn help:active-profiles -P release
         
         # Build and sign artifacts but don't deploy yet
-        mvn clean install -P release -B -Dgpg.skip=false -X | tail -100
+        mvn clean install -P release -B -Dgpg.skip=false
+        
+        # Explicitly generate source and javadoc JARs
+        echo "=== Explicitly generating source and javadoc JARs ==="
+        mvn source:jar-no-fork javadoc:jar -P release -B
       env:
         MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
         MAVEN_PASSWORD: ${{ secrets.OSSRH_TOKEN }}

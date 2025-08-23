@@ -5,7 +5,10 @@ import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 import dev.shaaf.waver.llm.tutorial.model.TutorialMetadata;
 
-
+/**
+ * AI service interface for generating tutorial metadata from codebase analysis.
+ * Creates structured metadata including title, description, tags, and difficulty level.
+ */
 public interface MetaInfoAnalyzer {
     @SystemMessage("""
             You are an expert technical writer and software architect responsible for creating metadata for programming tutorials. Your task is to analyze the provided codebase abstractions and repository URL to generate a structured JSON object that describes the tutorial.
@@ -39,6 +42,14 @@ public interface MetaInfoAnalyzer {
             **2. Codebase Repository URL:**
             {{codebase}}
             """)
+    /**
+     * Generates comprehensive metadata for a tutorial based on codebase analysis.
+     *
+     * @param codebase the repository URL or codebase reference
+     * @param abstractions the identified abstractions from code analysis
+     * @param projectName the name of the project being documented
+     * @return structured metadata for the tutorial
+     */
     TutorialMetadata generateMetadata(
             @V("codebase") String codebase,
             @V("abstractions") String abstractions,

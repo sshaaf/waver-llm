@@ -1,5 +1,9 @@
 package dev.shaaf.waver.llm.config;
 
+/**
+ * Enumeration of supported underlying model identifiers for each LLM provider.
+ * The {@code modelName} corresponds to the provider-specific model string.
+ */
 public enum ModelType {
     OPENAI_GPT_4_MINI("gpt-4o-mini"),
     OPENAI_GPT_4("gpt-4"),
@@ -13,14 +17,23 @@ public enum ModelType {
         this.modelName = modelName;
     }
 
+    /**
+     * @return the provider-specific model name string
+     */
     public String getModelName() {
         return modelName;
     }
 
+    /**
+     * @return true if this model belongs to OpenAI
+     */
     public boolean isOpenAI() {
         return this.name().startsWith("OPENAI");
     }
 
+    /**
+     * @return true if this model belongs to Google Gemini
+     */
     public boolean isGemini() {
         return this.name().startsWith("GEMINI");
     }

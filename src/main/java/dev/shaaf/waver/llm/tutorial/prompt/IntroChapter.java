@@ -4,6 +4,10 @@ import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 
+/**
+ * AI service interface for generating tutorial introduction chapters.
+ * Creates comprehensive introductory content with technical context and diagrams.
+ */
 public interface IntroChapter {
 
     @SystemMessage("""
@@ -22,6 +26,13 @@ public interface IntroChapter {
         Relevant Code Files:
         {{relevantCode}}
     """)
+    /**
+     * Generates an introduction chapter for the tutorial with project overview and technical context.
+     *
+     * @param allAbstractions all abstractions available in the tutorial for context
+     * @param relevantCode the source code files to analyze for the introduction
+     * @return Markdown content for the introduction chapter
+     */
     String writeChapter(
             @V("allAbstractions") String allAbstractions,
             @V("relevantCode") String relevantCode

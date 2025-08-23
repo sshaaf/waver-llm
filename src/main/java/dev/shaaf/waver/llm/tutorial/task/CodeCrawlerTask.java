@@ -15,7 +15,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.logging.Logger;
 
-
+/**
+ * JGraphlet pipeline task that crawls source code from local directories or Git repositories.
+ * This is typically the first task in the tutorial generation pipeline, converting input paths
+ * or URLs into structured CodeFile objects for analysis.
+ */
 public class CodeCrawlerTask implements Task<String, GenerationContext> {
 
     private static final Logger logger = Logger.getLogger(CodeCrawlerTask.class.getName());
@@ -41,9 +45,15 @@ public class CodeCrawlerTask implements Task<String, GenerationContext> {
         });
     }
 
+    /**
+     * Enumeration of supported input types for code crawling.
+     */
     public enum InputType {
+        /** Git repository URL ending in .git */
         GIT_URL,
+        /** Local filesystem directory path */
         LOCAL_DIRECTORY,
+        /** Invalid or unsupported input format */
         INVALID
     }
 

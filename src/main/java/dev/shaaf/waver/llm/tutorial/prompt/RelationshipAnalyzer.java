@@ -5,7 +5,10 @@ import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 import dev.shaaf.waver.llm.tutorial.model.RelationshipAnalysis;
 
-
+/**
+ * AI service interface for analyzing relationships between code abstractions.
+ * Identifies how different components interact and depend on each other.
+ */
 public interface RelationshipAnalyzer {
     @SystemMessage("""
         You are a senior software architect. Based on the provided code and a list of abstractions,
@@ -36,5 +39,13 @@ public interface RelationshipAnalyzer {
         Abstractions:
         {{abstractions}}
     """)
+    /**
+     * Analyzes the relationships and interactions between identified abstractions.
+     *
+     * @param codebase the source code to analyze for relationships
+     * @param abstractions the list of abstractions to analyze relationships between
+     * @param projectName the name of the project for context
+     * @return analysis containing relationship summary and specific interactions
+     */
     RelationshipAnalysis analyzeRelationships(@V("codebase") String codebase, @V("abstractions") String abstractions, @V("projectName") String projectName);
 }

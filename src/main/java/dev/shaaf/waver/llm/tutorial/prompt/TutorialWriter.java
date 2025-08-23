@@ -4,6 +4,10 @@ import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 
+/**
+ * AI service interface for generating tutorial chapter content.
+ * Creates beginner-friendly Markdown content explaining code concepts.
+ */
 public interface TutorialWriter {
     @SystemMessage("""
         You are an expert technical writer creating a tutorial for beginners.
@@ -21,6 +25,14 @@ public interface TutorialWriter {
         Relevant Code Files:
         {{relevantCode}}
     """)
+    /**
+     * Writes a tutorial chapter explaining a specific abstraction or concept.
+     *
+     * @param allAbstractions all available abstractions for context and cross-references
+     * @param currentAbstractionName the specific abstraction to focus on in this chapter
+     * @param relevantCode the source code files relevant to this abstraction
+     * @return Markdown content for the tutorial chapter
+     */
     String writeChapter(
             @V("allAbstractions") String allAbstractions,
             @V("currentAbstractionName") String currentAbstractionName,

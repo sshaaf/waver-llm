@@ -5,7 +5,10 @@ import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 import dev.shaaf.waver.llm.tutorial.model.AbstractionList;
 
-
+/**
+ * AI service interface for analyzing code and identifying core abstractions.
+ * Uses LangChain4j to interact with LLMs for code analysis.
+ */
 public interface AbstractionAnalyzer {
     @SystemMessage("""
         For the project `{projectName}`:
@@ -23,5 +26,12 @@ public interface AbstractionAnalyzer {
         ---
         {{codebase}}
     """)
+    /**
+     * Analyzes the provided codebase to identify core abstractions and concepts.
+     *
+     * @param codebase the source code content to analyze
+     * @param projecName the name of the project being analyzed
+     * @return a list of identified abstractions with descriptions and file locations
+     */
     AbstractionList identifyAbstractions(@V("codebase") String codebase, @V("projectName") String projecName);
 }

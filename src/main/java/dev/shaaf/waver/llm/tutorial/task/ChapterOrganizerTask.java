@@ -10,10 +10,19 @@ import dev.shaaf.jgraphlet.TaskRunException;
 import dev.shaaf.waver.llm.tutorial.model.GenerationContext;
 import dev.shaaf.waver.llm.tutorial.prompt.ChapterOrderAnalyzer;
 
+/**
+ * JGraphlet pipeline task that organizes identified abstractions into tutorial chapters.
+ * Uses AI to determine the optimal pedagogical order for presenting concepts.
+ */
 public class ChapterOrganizerTask implements Task<GenerationContext, GenerationContext> {
 
     private final ChatModel chatModel;
 
+    /**
+     * Creates a new ChapterOrganizerTask with the specified chat model.
+     *
+     * @param chatModel the LLM to use for determining chapter organization
+     */
     public ChapterOrganizerTask(ChatModel chatModel) {
         this.chatModel = chatModel;
     }

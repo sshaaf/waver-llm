@@ -17,10 +17,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+/**
+ * Utilities for working with GitHub repositories (clone, parse URL, and inspect contributors).
+ */
 public class GitHubRepoFetcher {
 
     private static final Logger logger = Logger.getLogger(GitHubRepoFetcher.class.getName());
 
+    /**
+     * Clone a remote git repository to a deterministic temp directory and return the absolute path.
+     *
+     * @param gitRemoteUrl URL ending in .git
+     * @return absolute path to the cloned repository
+     * @throws IOException if the local path cannot be created
+     */
     public static String getAndCloneRepo(String gitRemoteUrl) throws IOException {
 
         Path tempDir = Path.of(AppConfig.DEFAULT_GITHUB_CLONE_PATH + getNameFromRemoteURL(gitRemoteUrl));
@@ -44,7 +54,13 @@ public class GitHubRepoFetcher {
         return tempDir.toAbsolutePath().toString();
     }
 
-
+    /**
+     * Extract "owner/repo" from an HTTPS .git URL.
+     *
+     * @param urlString full remote URL
+     * @return owner/repo string
+     * @throws RuntimeException if the URL cannot be parsed
+     */
     public static String getNameFromRemoteURL(String urlString) {
         Pattern REPO_PATTERN = Pattern.compile("^https?://[^/]+/(.*?)\\.git$");
         Matcher matcher = REPO_PATTERN.matcher(urlString);
@@ -57,7 +73,12 @@ public class GitHubRepoFetcher {
         throw new RuntimeException("Unable to parse URL to create local copy: " + urlString);
     }
 
-
+    /**
+     * Return the unique set of contributors (name and email) found in the repository's commit history.
+     *
+     * @param repoPath path to local git repository
+     * @return set of formatted contributor strings
+     */
     public Set<String> getContributors(Path repoPath) throws IOException, GitAPIException {
         Set<PersonIdent> contributors = new HashSet<>();
 
@@ -78,7 +99,12 @@ public class GitHubRepoFetcher {
                 .collect(Collectors.toSet());
     }
 
-
+    /**
+     * Extract the repository owner from a URL like https://github.com/owner/repo.git or git@github.com:owner/repo.git.
+     *
+     * @param repoUrl repository remote URL
+     * @return owner if present, otherwise empty
+     */
     public static Optional<String> getOwnerFromUrl(String repoUrl) {
         Pattern OWNER_REPO_PATTERN = Pattern.compile("[:/]([^/]+/[^/]+?)(\\.git)?$");
         Matcher matcher = OWNER_REPO_PATTERN.matcher(repoUrl);

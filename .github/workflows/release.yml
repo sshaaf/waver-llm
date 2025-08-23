@@ -123,7 +123,9 @@ jobs:
           md5sum "$file" | cut -d' ' -f1 > "$file.md5"
           sha1sum "$file" | cut -d' ' -f1 > "$file.sha1"
         done
-        cd ../../../../../
+        # Navigate back to target directory using absolute path
+        TARGET_DIR=$(pwd | sed 's|/dev/.*||')
+        cd "$TARGET_DIR"
         
         # Create bundle with proper structure
         echo "=== DEBUG: Directory structure before ZIP ==="

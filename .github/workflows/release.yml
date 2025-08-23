@@ -126,8 +126,8 @@ jobs:
         cd ../../../../../
         
         # Create bundle with proper structure
-        zip -r ../waver-llm-${{ env.RELEASE_VERSION }}-bundle.jar dev/
-        cd ..
+        zip -r waver-llm-${{ env.RELEASE_VERSION }}-bundle.jar dev/
+        mv waver-llm-${{ env.RELEASE_VERSION }}-bundle.jar ../
         
         # Upload bundle to Central Portal
         curl -v \

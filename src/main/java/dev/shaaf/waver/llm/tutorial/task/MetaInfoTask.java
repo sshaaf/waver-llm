@@ -16,6 +16,11 @@ import dev.shaaf.waver.llm.files.GitHubRepoFetcher;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/**
+ * JGraphlet pipeline task that generates metadata for tutorials.
+ * Creates structured information about the tutorial including title, tags, and difficulty.
+ * Saves metadata as JSON configuration file for later use.
+ */
 public class MetaInfoTask implements Task<GenerationContext, GenerationContext> {
 
     private ChatModel chatModel;
@@ -23,6 +28,14 @@ public class MetaInfoTask implements Task<GenerationContext, GenerationContext> 
     private final String projectName;
     private final String inputString;
 
+    /**
+     * Creates a new MetaInfoTask with the specified configuration.
+     *
+     * @param chatModel the LLM to use for metadata generation
+     * @param outputDir the directory to save the metadata configuration
+     * @param projectName the name of the project being documented
+     * @param inputString the input source (URL or path) for context
+     */
     public MetaInfoTask(ChatModel chatModel, Path outputDir, String projectName, String inputString){
         this.projectName = projectName;
         this.chatModel = chatModel;

@@ -10,12 +10,31 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Utility for crawling a local directory and returning file contents as CodeFile instances.
+ */
 public class FetchRepo {
 
+    /**
+     * Crawl a directory for Java source files.
+     *
+     * @param rootDirectory absolute or relative path to start crawling
+     * @return list of CodeFile objects read from disk
+     * @throws IOException if walking the file tree fails
+     */
     public static List<CodeFile> crawl(String rootDirectory) throws IOException {
         return crawl(rootDirectory, List.of(".java"), new ArrayList<>());
     }
 
+    /**
+     * Crawl a directory with include and exclude extension filters.
+     *
+     * @param rootDirectory base path to traverse
+     * @param fileIncludeExtensions list of file suffixes to include (e.g., .java); empty or null means include all
+     * @param fileExtensionsExclude list of file suffixes to exclude; empty or null means exclude none
+     * @return list of CodeFile objects for matching files
+     * @throws IOException if an I/O error occurs
+     */
     public static List<CodeFile> crawl(String rootDirectory, List<String> fileIncludeExtensions, List<String> fileExtensionsExclude) throws IOException {
         List<Path> files = new ArrayList<>();
 
@@ -46,13 +65,11 @@ public class FetchRepo {
             }
         });
 
-        // The rest of the function remains the same.
+        // Map paths to CodeFile instances, capturing read errors as content messages.
         return files.stream().map(path -> {
             try {
                 return new CodeFile(path.toString(), Files.readString(path));
             } catch (IOException e) {
-                // Handle exceptions appropriately. For this example, we create a
-                // CodeFile with an error message in its content.
                 return new CodeFile(path.toString(), "Error reading file: " + e.getMessage());
             }
         }).collect(Collectors.toList());

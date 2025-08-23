@@ -13,16 +13,23 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.logging.Logger;
 
-
+/**
+ * JGraphlet pipeline task that crawls source code from local directories or Git repositories.
+ * This is typically the first task in the tutorial generation pipeline, converting input paths
+ * or URLs into structured CodeFile objects for analysis.
+ */
 public class CodeCrawlerTask implements Task<String, GenerationContext> {
+
+    private static final Logger logger = Logger.getLogger(CodeCrawlerTask.class.getName());
 
     @Override
     public CompletableFuture<GenerationContext> execute(String inputString, PipelineContext context) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 InputType inputType = checkInputType(inputString);
-                System.out.println("Input type: " + inputType);
+                logger.info("Input type: " + inputType);
 
                 if(inputType == InputType.GIT_URL){
                     return new GenerationContext(FetchRepo.crawl(GitHubRepoFetcher.getAndCloneRepo(inputString)), null, null, null,null);
@@ -38,9 +45,15 @@ public class CodeCrawlerTask implements Task<String, GenerationContext> {
         });
     }
 
+    /**
+     * Enumeration of supported input types for code crawling.
+     */
     public enum InputType {
+        /** Git repository URL ending in .git */
         GIT_URL,
+        /** Local filesystem directory path */
         LOCAL_DIRECTORY,
+        /** Invalid or unsupported input format */
         INVALID
     }
 

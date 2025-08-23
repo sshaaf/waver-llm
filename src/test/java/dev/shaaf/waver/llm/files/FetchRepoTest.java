@@ -16,10 +16,13 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class FetchRepoTest {
+
+    private static final Logger logger = Logger.getLogger(FetchRepoTest.class.getName());
 
     // JUnit 5 will create and clean up this temporary directory for each test.
     @TempDir
@@ -146,7 +149,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_onlyJavaFiles() throws IOException {
-        System.out.println("Running test: testCrawl_onlyJavaFiles");
+        logger.info("Running test: testCrawl_onlyJavaFiles");
         List<String> includes = Collections.singletonList(".java");
         List<String> excludes = Collections.emptyList();
 
@@ -159,7 +162,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_multipleIncludeExtensions() throws IOException {
-        System.out.println("Running test: testCrawl_multipleIncludeExtensions");
+        logger.info("Running test: testCrawl_multipleIncludeExtensions");
         List<String> includes = Arrays.asList(".java", ".kt");
         List<String> excludes = Collections.emptyList();
 
@@ -174,7 +177,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_withExclusion() throws IOException {
-        System.out.println("Running test: testCrawl_withExclusion");
+        logger.info("Running test: testCrawl_withExclusion");
         // Include all files by leaving the include list empty
         List<String> includes = Collections.emptyList();
         // Exclude .class and .txt files
@@ -194,7 +197,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_exclusionTakesPrecedence() throws IOException {
-        System.out.println("Running test: testCrawl_exclusionTakesPrecedence");
+        logger.info("Running test: testCrawl_exclusionTakesPrecedence");
         // Try to include .java, but also exclude it. Exclusion should win.
         List<String> includes = Collections.singletonList(".java");
         List<String> excludes = Collections.singletonList(".java");
@@ -206,7 +209,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_emptyIncludeList_shouldReturnAllNonExcluded() throws IOException {
-        System.out.println("Running test: testCrawl_emptyIncludeList_shouldReturnAllNonExcluded");
+        logger.info("Running test: testCrawl_emptyIncludeList_shouldReturnAllNonExcluded");
         List<String> includes = Collections.emptyList();
         List<String> excludes = Collections.singletonList(".class"); // Only exclude .class
 
@@ -218,7 +221,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_withNullLists_shouldBehaveAsEmpty() throws IOException {
-        System.out.println("Running test: testCrawl_withNullLists_shouldBehaveAsEmpty");
+        logger.info("Running test: testCrawl_withNullLists_shouldBehaveAsEmpty");
         // Passing null should be handled gracefully and act like an empty list.
         // This should return all files since there are no effective include/exclude rules.
         List<CodeFile> result = FetchRepo.crawl(getTempDir().toString(), null, null);
@@ -228,7 +231,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_noMatchingFiles() throws IOException {
-        System.out.println("Running test: testCrawl_noMatchingFiles");
+        logger.info("Running test: testCrawl_noMatchingFiles");
         List<String> includes = Collections.singletonList(".nonexistent");
         List<String> excludes = Collections.emptyList();
 
@@ -239,7 +242,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_emptyDirectory() throws IOException {
-        System.out.println("Running test: testCrawl_emptyDirectory");
+        logger.info("Running test: testCrawl_emptyDirectory");
         Path emptyDir = Files.createDirectory(tempDir.resolve("empty"));
         List<String> includes = Collections.singletonList(".java");
 
@@ -250,7 +253,7 @@ class FetchRepoTest {
 
     @Test
     void testCrawl_readsFileContentCorrectly() throws IOException {
-        System.out.println("Running test: testCrawl_readsFileContentCorrectly");
+        logger.info("Running test: testCrawl_readsFileContentCorrectly");
         List<String> includes = Collections.singletonList(".xml");
         List<CodeFile> result = FetchRepo.crawl(getTempDir().toString(), includes, null);
 

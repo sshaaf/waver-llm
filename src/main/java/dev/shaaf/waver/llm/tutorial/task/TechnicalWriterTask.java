@@ -20,6 +20,11 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/**
+ * JGraphlet pipeline task that generates final tutorial content as Markdown files.
+ * This is typically the final task in the pipeline, creating individual chapter files
+ * and an index file linking all content together.
+ */
 public class TechnicalWriterTask implements Task<GenerationContext, GenerationContext> {
     // Get a logger instance for this class
     private static final Logger logger = Logger.getLogger(TechnicalWriterTask.class.getName());
@@ -27,6 +32,12 @@ public class TechnicalWriterTask implements Task<GenerationContext, GenerationCo
     private ChatModel chatModel;
     private Path outputDir;
 
+    /**
+     * Creates a new TechnicalWriterTask with the specified configuration.
+     *
+     * @param chatModel the LLM to use for generating chapter content
+     * @param outputDir the directory where tutorial files will be written
+     */
     public TechnicalWriterTask(ChatModel chatModel, Path outputDir){
         this.chatModel = chatModel;
         this.outputDir = outputDir;
@@ -104,6 +115,13 @@ public class TechnicalWriterTask implements Task<GenerationContext, GenerationCo
         return String.format("%d-%s.md", index, chapterName.replaceAll("\\s+", "-"));
     }
 
+    /**
+     * Generates YAML front matter for a chapter file.
+     *
+     * @param chapterName the name of the chapter
+     * @param index the chapter number (1-based)
+     * @return YAML front matter string
+     */
     public String getChapterFrontMatter(String chapterName, int index) {
         return String.format("---\n" +
                 "title: \"Chapter %d: %s\"\n" +

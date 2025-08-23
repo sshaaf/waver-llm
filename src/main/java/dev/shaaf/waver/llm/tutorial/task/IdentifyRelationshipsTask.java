@@ -9,12 +9,21 @@ import dev.shaaf.jgraphlet.TaskRunException;
 import dev.shaaf.waver.llm.tutorial.model.GenerationContext;
 import dev.shaaf.waver.llm.tutorial.prompt.RelationshipAnalyzer;
 
-
+/**
+ * JGraphlet pipeline task that analyzes relationships between identified abstractions.
+ * Determines how different code concepts interact and depend on each other.
+ */
 public class IdentifyRelationshipsTask implements Task<GenerationContext, GenerationContext> {
 
     private final ChatModel model;
     private final String projectName;
 
+    /**
+     * Creates a new IdentifyRelationshipsTask with the specified configuration.
+     *
+     * @param model the LLM to use for relationship analysis
+     * @param projectName the name of the project being analyzed
+     */
     public IdentifyRelationshipsTask(ChatModel model, String projectName) {
         this.model = model;
         this.projectName = projectName;

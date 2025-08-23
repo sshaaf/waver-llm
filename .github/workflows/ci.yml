@@ -14,7 +14,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest ]
-        java-version: [ '17', '21' ]
+        java-version: [ '21' ]
         
     steps:
     - name: Checkout code
@@ -50,7 +50,7 @@ jobs:
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
         cache: maven
         
@@ -72,10 +72,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
         cache: maven
         
@@ -102,15 +102,6 @@ jobs:
           echo "✅ No System.out.println found in main code"
         fi
         
-        # Verify thread-safety tests run successfully
-        echo "🧵 Verifying thread-safety tests..."
-        if mvn test -Dtest=TaskPipelineThreadSafetyTest -q; then
-          echo "✅ Thread-safety tests passed"
-        else
-          echo "❌ Thread-safety tests failed"
-          exit 1
-        fi
-        
         echo "✅ Code quality checks completed"
 
   pr-validation:
@@ -122,10 +113,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
         cache: maven
         
@@ -138,13 +129,5 @@ jobs:
         
         # Ensure package builds successfully
         mvn package -B -DskipTests
-        
-        # Check that README examples are still valid
-        echo "📖 Checking README examples..."
-        if grep -q "try (TaskPipeline pipeline" README.md; then
-          echo "✅ README contains AutoCloseable examples"
-        else
-          echo "⚠️  README might need AutoCloseable examples"
-        fi
         
         echo "✅ PR validation completed"

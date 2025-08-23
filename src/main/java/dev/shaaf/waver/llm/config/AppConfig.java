@@ -16,6 +16,7 @@ import dev.shaaf.waver.llm.config.FormatConverter.OutputFormat;
  * @param verbose            whether to enable verbose output for debugging
  * @param projectName        the name of the project
  * @param outputFormat       the format to use for the generated output (Markdown, HTML, PDF)
+ * @param generationType     the type of content to generate (tutorial, documentation, etc.)
  */
 public record AppConfig(
         String inputPath,

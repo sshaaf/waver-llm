@@ -4,10 +4,12 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 
-
 import java.util.Arrays;
 import java.util.HashMap;
 
+/**
+ * Factory for constructing ChatModel instances for supported LLM providers.
+ */
 public class ModelProviderFactory {
 
     static HashMap<LLMProvider, ModelType> providerModelMap = new HashMap<LLMProvider, ModelType>() {{
@@ -15,6 +17,14 @@ public class ModelProviderFactory {
         put(LLMProvider.Gemini, ModelType.GEMINI_1_5_PRO);
     }};
 
+    /**
+     * Builds a ChatModel for the given provider using the provided API key.
+     *
+     * @param llmProvider the LLM provider (e.g., OpenAI, Gemini)
+     * @param apiKey the API key for authentication
+     * @return a configured ChatModel
+     * @throws MissingConfigurationException if the provider is null or unsupported
+     */
     public static ChatModel buildChatModel(LLMProvider llmProvider, String apiKey) {
 
         return switch (llmProvider) {

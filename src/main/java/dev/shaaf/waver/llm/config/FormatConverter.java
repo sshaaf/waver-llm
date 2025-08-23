@@ -26,8 +26,11 @@ public class FormatConverter {
      * Supported output formats.
      */
     public enum OutputFormat {
+        /** Markdown format (.md) - original format, no conversion needed */
         MARKDOWN,
+        /** HTML format (.html) - converted to web-viewable HTML */
         HTML,
+        /** PDF format (.pdf) - converted to printable PDF document */
         PDF
     }
     

@@ -147,6 +147,7 @@ jobs:
         fi
         
         # Upload bundle to Central Portal
+        cd ..
         curl -v \
           -u "${{ secrets.OSSRH_USERNAME }}:${{ secrets.OSSRH_TOKEN }}" \
           -F "bundle=@waver-llm-${{ env.RELEASE_VERSION }}-bundle.jar" \

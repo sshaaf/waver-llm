@@ -5,7 +5,7 @@
 
     <groupId>dev.shaaf.waver.llm</groupId>
     <artifactId>waver-llm</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <packaging>jar</packaging>
 
     <name>Waver LLM</name>

@@ -29,7 +29,7 @@ public record AppConfig(
         GenerationType generationType
 ) {
 
-    public static final String DEFAULT_GITHUB_CLONE_PATH = System.getProperty("user.dir")+"/.waver-git-clone/";
+    public static final String DEFAULT_GITHUB_CLONE_PATH = System.getProperty("user.home")+"/.waver-git-clone/";
 
 
 }

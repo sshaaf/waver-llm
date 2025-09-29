@@ -34,6 +34,7 @@ public class GitHubRepoFetcher {
     public static String getAndCloneRepo(String gitRemoteUrl) throws IOException {
 
         Path tempDir = Path.of(AppConfig.DEFAULT_GITHUB_CLONE_PATH + getNameFromRemoteURL(gitRemoteUrl));
+        Logger.getLogger(GitHubRepoFetcher.class.getName()).info("Cloning repository to " + tempDir.toAbsolutePath());
 
         // The try-with-resources block ensures the Git object is properly closed.
         try (Git git = Git.cloneRepository()
